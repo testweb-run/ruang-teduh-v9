@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <meta name="theme-color" content="#FF7BAC">
+  <title>Ruang Teduh — Kesehatan Mental Siswa</title>
+</head>
+<body>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Caveat:wght@400;600;700&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --pink:#FF7BAC;--green:#6BCB77;--navy:#243B6B;--sky:#A7D8FF;--cream:#FFF7E8;--lav:#DCC6FF;
+    --pink-l:#FFE0EE;--green-l:#E0F7E3;--lav-l:#F3EEFF;--sky-l:#EBF6FF;
+  }
+  body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--navy);overflow-x:hidden}
+  .dark body{background:#1a1a2e;color:#e0e0f0}
+
+  /* NAV */
+  nav{background:rgba(255,247,232,0.95);backdrop-filter:blur(10px);position:sticky;top:0;z-index:999;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px dashed var(--pink-l);box-shadow:0 2px 20px rgba(255,123,172,0.1)}
+  .nav-logo{font-family:'Caveat',cursive;font-size:26px;font-weight:700;color:var(--pink);display:flex;align-items:center;gap:8px}
+  .nav-links{display:flex;gap:6px;flex-wrap:wrap}
+  .nav-links a{font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;padding:6px 12px;border-radius:20px;transition:all .2s;cursor:pointer}
+  .nav-links a:hover{background:var(--pink);color:#fff}
+  .nav-right{display:flex;gap:8px;align-items:center}
+  .btn-nav{font-size:13px;font-weight:700;padding:8px 16px;border-radius:20px;border:none;cursor:pointer;transition:all .2s}
+  .btn-login{background:var(--lav);color:var(--navy)}
+  .btn-dark{background:var(--navy);color:#fff}
+  .btn-dark:hover{background:#3a5aad}
+
+  /* SECTIONS */
+  section{padding:60px 24px;max-width:900px;margin:0 auto}
+
+  /* HERO */
+  .hero{text-align:center;padding:80px 24px 60px;position:relative;overflow:hidden;max-width:100%}
+  .hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+  .hero-content{position:relative;z-index:1}
+  .hero h1{font-family:'Caveat',cursive;font-size:clamp(48px,10vw,90px);font-weight:700;color:var(--pink);line-height:1;text-shadow:3px 3px 0 var(--pink-l),6px 6px 0 rgba(255,123,172,0.15)}
+  .hero p{font-size:clamp(14px,2.5vw,18px);color:var(--navy);margin:16px auto;max-width:580px;line-height:1.7;font-weight:600}
+  .hero-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+  .btn{padding:14px 28px;border-radius:50px;font-weight:800;font-size:14px;cursor:pointer;border:none;transition:all .25s;font-family:'Nunito',sans-serif}
+  .btn-pink{background:var(--pink);color:#fff;box-shadow:0 4px 15px rgba(255,123,172,0.4)}
+  .btn-pink:hover{transform:translateY(-3px);box-shadow:0 8px 25px rgba(255,123,172,0.5)}
+  .btn-green{background:var(--green);color:#fff;box-shadow:0 4px 15px rgba(107,203,119,0.4)}
+  .btn-green:hover{transform:translateY(-3px)}
+  .btn-navy{background:var(--navy);color:#fff}
+  .btn-navy:hover{transform:translateY(-3px);background:#3a5aad}
+  .btn-outline{background:transparent;color:var(--pink);border:2.5px solid var(--pink)}
+  .btn-outline:hover{background:var(--pink);color:#fff}
+
+  /* DOODLE ELEMENTS */
+  .doodle-float{animation:floatAnim 3s ease-in-out infinite}
+  @keyframes floatAnim{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  .doodle-spin{animation:spinSlow 8s linear infinite}
+  @keyframes spinSlow{to{transform:rotate(360deg)}}
+  .pulse{animation:pulseAnim 2s ease-in-out infinite}
+  @keyframes pulseAnim{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+
+  /* ABOUT */
+  .about-card{background:#fff;border-radius:24px;padding:32px;border:3px dashed var(--lav);box-shadow:0 8px 30px rgba(220,198,255,0.2)}
+  .section-title{font-family:'Caveat',cursive;font-size:clamp(28px,5vw,42px);font-weight:700;color:var(--navy);margin-bottom:8px}
+  .section-sub{font-size:15px;color:#666;margin-bottom:28px;line-height:1.6}
+  .badge{display:inline-block;padding:6px 16px;border-radius:50px;font-size:13px;font-weight:800;margin:4px}
+  .badge-r{background:var(--green-l);color:#2d8a3a}
+  .badge-s{background:#FFF3CD;color:#856404}
+  .badge-t{background:#FFE0EE;color:#c0144f}
+
+  /* STATS */
+  .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+  .stat-card{background:#fff;border-radius:20px;padding:24px;text-align:center;border:2.5px solid;transition:transform .2s;cursor:default}
+  .stat-card:hover{transform:translateY(-5px)}
+  .stat-card .stat-icon{font-size:36px;margin-bottom:8px}
+  .stat-card .stat-num{font-family:'Caveat',cursive;font-size:40px;font-weight:700;line-height:1}
+  .stat-card .stat-label{font-size:13px;font-weight:700;margin-top:4px;opacity:.7}
+
+  /* QUESTIONNAIRE */
+  .quiz-card{background:#fff;border-radius:24px;padding:32px;border:3px solid var(--sky);box-shadow:0 8px 30px rgba(167,216,255,0.2)}
+  .question-item{background:var(--sky-l);border-radius:16px;padding:20px;margin-bottom:16px;border:2px solid var(--sky)}
+  .question-item p{font-weight:700;font-size:15px;color:var(--navy);margin-bottom:12px}
+  .emoji-scale{display:flex;gap:12px;flex-wrap:wrap}
+  .emoji-btn{width:44px;height:44px;border-radius:50%;border:2.5px solid transparent;background:var(--cream);font-size:22px;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center}
+  .emoji-btn:hover,.emoji-btn.selected{border-color:var(--pink);background:var(--pink-l);transform:scale(1.15)}
+  .support-q{background:var(--lav-l);border:2px dashed var(--lav);border-radius:16px;padding:16px;margin-top:8px}
+  .support-q label{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--navy);margin:8px 0;cursor:pointer}
+  .support-q input[type=checkbox]{width:20px;height:20px;accent-color:var(--pink);cursor:pointer}
+
+  /* CURHAT AI */
+  .ai-gate{background:linear-gradient(135deg,var(--pink-l),var(--lav-l));border-radius:24px;padding:32px;border:3px dashed var(--pink);text-align:center}
+  .ai-form{background:#fff;border-radius:20px;padding:24px;margin-top:20px;text-align:left}
+  .form-group{margin-bottom:16px}
+  .form-group label{display:block;font-weight:700;font-size:14px;color:var(--navy);margin-bottom:6px}
+  .form-group input,.form-group select{width:100%;padding:12px 16px;border-radius:12px;border:2px solid var(--lav);font-family:'Nunito',sans-serif;font-size:14px;outline:none;transition:border .2s;background:#fff;color:var(--navy)}
+  .form-group input:focus,.form-group select:focus{border-color:var(--pink)}
+  .privacy-check{display:flex;align-items:flex-start;gap:10px;margin-top:4px}
+  .privacy-check input{margin-top:3px;accent-color:var(--pink)}
+  .privacy-check label{font-size:13px;color:#666;line-height:1.5}
+
+  /* CHATBOT */
+  .chatbox{background:#fff;border-radius:24px;border:3px solid var(--green);overflow:hidden;display:none}
+  .chat-header{background:var(--green);padding:16px 20px;display:flex;align-items:center;gap:12px}
+  .chat-avatar{width:44px;height:44px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:24px}
+  .chat-header h3{color:#fff;font-size:18px;font-weight:800;font-family:'Caveat',cursive}
+  .chat-header p{color:rgba(255,255,255,.8);font-size:12px}
+  .chat-messages{height:320px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+  .msg{max-width:75%;padding:12px 16px;border-radius:18px;font-size:14px;line-height:1.6;font-weight:600;animation:msgIn .3s ease}
+  @keyframes msgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  .msg-ai{background:var(--green-l);color:var(--navy);border-bottom-left-radius:4px;align-self:flex-start}
+  .msg-user{background:var(--pink);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+  .msg-typing{background:var(--green-l);padding:12px 16px;border-radius:18px;border-bottom-left-radius:4px;align-self:flex-start;display:none}
+  .typing-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin:0 2px;animation:typingBounce 1.2s ease infinite}
+  .typing-dot:nth-child(2){animation-delay:.2s}
+  .typing-dot:nth-child(3){animation-delay:.4s}
+  @keyframes typingBounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-8px)}}
+  .chat-input-area{padding:16px;border-top:2px solid var(--green-l);display:flex;gap:10px}
+  .chat-input{flex:1;padding:12px 16px;border-radius:20px;border:2px solid var(--lav);font-family:'Nunito',sans-serif;font-size:14px;outline:none}
+  .chat-input:focus{border-color:var(--green)}
+  .chat-send{background:var(--green);color:#fff;border:none;padding:12px 20px;border-radius:20px;font-weight:800;cursor:pointer;transition:all .2s}
+  .chat-send:hover{background:#4aaf56;transform:scale(1.05)}
+  .risk-alert{background:#FFE0EE;border:2px solid var(--pink);border-radius:12px;padding:12px 16px;margin:8px 16px;display:none;text-align:center;font-size:13px;font-weight:700;color:#c0144f}
+
+  /* COUNSELOR */
+  .counselor-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+  .counselor-card{background:#fff;border-radius:24px;padding:28px;text-align:center;border:3px dashed var(--green);transition:transform .2s}
+  .counselor-card:hover{transform:translateY(-5px)}
+  .counselor-avatar{width:80px;height:80px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:40px;border:4px solid}
+
+  /* ARTICLES */
+  .article-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+  .article-card{background:#fff;border-radius:20px;padding:20px;cursor:pointer;border:2.5px solid transparent;transition:all .2s}
+  .article-card:hover{transform:translateY(-4px);border-color:var(--pink)}
+  .article-tag{display:inline-block;padding:4px 12px;border-radius:50px;font-size:11px;font-weight:800;margin-bottom:10px}
+  .article-card h4{font-size:15px;font-weight:800;color:var(--navy);line-height:1.4}
+  .article-card p{font-size:13px;color:#888;margin-top:6px}
+
+  /* TESTIMONIALS */
+  .testi-carousel{position:relative;overflow:hidden}
+  .testi-track{display:flex;transition:transform .4s ease;gap:16px}
+  .testi-card{min-width:280px;background:#fff;border-radius:20px;padding:24px;border:2.5px dashed var(--lav);flex-shrink:0}
+  .testi-card .quote{font-size:36px;color:var(--lav);font-family:'Caveat',cursive;line-height:1}
+  .testi-card p{font-size:14px;color:var(--navy);line-height:1.7;margin:8px 0;font-weight:600}
+  .testi-card .author{font-size:13px;font-weight:800;color:var(--pink)}
+  .testi-nav{display:flex;gap:8px;justify-content:center;margin-top:16px}
+  .testi-dot{width:10px;height:10px;border-radius:50%;background:var(--lav);border:none;cursor:pointer;transition:all .2s}
+  .testi-dot.active{background:var(--pink);width:24px;border-radius:5px}
+
+  /* FAQ */
+  .faq-item{background:#fff;border-radius:16px;margin-bottom:12px;border:2px solid var(--lav);overflow:hidden}
+  .faq-q{padding:18px 20px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:700;font-size:15px;color:var(--navy)}
+  .faq-q:hover{background:var(--lav-l)}
+  .faq-a{padding:0 20px;max-height:0;overflow:hidden;transition:all .3s;font-size:14px;color:#555;line-height:1.7}
+  .faq-a.open{max-height:200px;padding:0 20px 18px}
+  .faq-icon{font-size:20px;transition:transform .3s;color:var(--pink);font-weight:700}
+  .faq-icon.open{transform:rotate(45deg)}
+
+  /* DASHBOARD */
+  .dashboard{background:#fff;border-radius:24px;border:3px solid var(--navy);overflow:hidden;display:none}
+  .dash-header{background:var(--navy);padding:20px 24px;display:flex;align-items:center;justify-content:space-between}
+  .dash-header h3{color:#fff;font-family:'Caveat',cursive;font-size:28px}
+  .dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;padding:20px}
+  .dash-card{background:var(--cream);border-radius:16px;padding:16px;border:2px solid}
+  .dash-card .dc-label{font-size:12px;font-weight:700;color:#888;margin-bottom:4px}
+  .dash-card .dc-val{font-family:'Caveat',cursive;font-size:32px;font-weight:700}
+  .dash-table{padding:0 20px 20px;overflow-x:auto}
+  .dash-table table{width:100%;border-collapse:collapse;font-size:13px}
+  .dash-table th{background:var(--navy);color:#fff;padding:10px;text-align:left;font-size:12px}
+  .dash-table td{padding:10px;border-bottom:1px solid #eee}
+  .priority-high{background:#FFE0EE;color:#c0144f;padding:3px 10px;border-radius:50px;font-size:11px;font-weight:800}
+  .priority-mid{background:#FFF3CD;color:#856404;padding:3px 10px;border-radius:50px;font-size:11px;font-weight:800}
+  .priority-low{background:var(--green-l);color:#2d8a3a;padding:3px 10px;border-radius:50px;font-size:11px;font-weight:800}
+  .dash-chart{padding:0 20px 20px}
+  .chart-bar-wrap{display:flex;align-items:flex-end;gap:6px;height:100px;padding:8px 0;border-bottom:2px solid #eee}
+  .chart-bar{flex:1;border-radius:6px 6px 0 0;background:var(--pink);transition:height .5s;cursor:pointer;min-height:4px}
+  .chart-bar:hover{opacity:.8}
+  .chart-labels{display:flex;gap:6px;margin-top:4px}
+  .chart-labels span{flex:1;text-align:center;font-size:10px;color:#888;font-weight:700}
+
+  /* RESULT */
+  .result-box{border-radius:20px;padding:24px;text-align:center;margin-top:20px;display:none}
+  .result-box h3{font-family:'Caveat',cursive;font-size:28px;font-weight:700;margin-bottom:8px}
+  .result-box p{font-size:14px;line-height:1.7}
+
+  /* FOOTER */
+  footer{background:var(--navy);color:#fff;padding:40px 24px;text-align:center;margin-top:40px}
+  footer .footer-logo{font-family:'Caveat',cursive;font-size:36px;color:var(--pink);font-weight:700}
+  footer p{color:rgba(255,255,255,.6);font-size:13px;margin-top:8px;line-height:1.7}
+  footer .credit{color:var(--sky);font-size:12px;margin-top:16px;font-weight:700}
+
+  /* SCROLL ANIMATIONS */
+  .fade-in{opacity:0;transform:translateY(30px);transition:all .6s ease}
+  .fade-in.visible{opacity:1;transform:translateY(0)}
+
+  /* LOGIN MODAL */
+  .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9999;display:none;align-items:center;justify-content:center}
+  .modal-overlay.show{display:flex}
+  .modal{background:var(--cream);border-radius:24px;padding:32px;max-width:400px;width:90%;border:3px dashed var(--pink);position:relative}
+  .modal h3{font-family:'Caveat',cursive;font-size:28px;color:var(--navy);margin-bottom:20px}
+  .modal-close{position:absolute;top:16px;right:16px;background:none;border:none;font-size:24px;cursor:pointer;color:var(--navy)}
+  .tab-btns{display:flex;gap:0;margin-bottom:20px;border:2px solid var(--lav);border-radius:12px;overflow:hidden}
+  .tab-btn{flex:1;padding:10px;border:none;background:transparent;font-weight:700;font-size:14px;cursor:pointer;transition:all .2s;color:var(--navy)}
+  .tab-btn.active{background:var(--pink);color:#fff}
+
+  /* DARK MODE */
+  body.dark-mode{background:#1a1a2e;color:#e0e0f0}
+  body.dark-mode nav{background:rgba(26,26,46,.95);border-color:#2d2d5a}
+  body.dark-mode .about-card,body.dark-mode .quiz-card,body.dark-mode .stat-card,body.dark-mode .article-card,body.dark-mode .counselor-card,body.dark-mode .testi-card,body.dark-mode .faq-item,body.dark-mode .ai-form,body.dark-mode .chatbox,body.dark-mode .modal,body.dark-mode .dashboard{background:#252550;color:#e0e0f0;border-color:#3d3d7a}
+  body.dark-mode .question-item{background:#1e1e45;border-color:#3d3d7a}
+  body.dark-mode .emoji-btn{background:#252550;color:#e0e0f0}
+  body.dark-mode .form-group input,body.dark-mode .form-group select,body.dark-mode .chat-input{background:#1e1e45;color:#e0e0f0;border-color:#3d3d7a}
+  body.dark-mode .dash-card{background:#1e1e45}
+  body.dark-mode .faq-q:hover{background:#1e1e45}
+  body.dark-mode .ai-gate{background:linear-gradient(135deg,#2d1a2e,#1a1a35)}
+
+  /* RESPONSIVE — Mobile First */
+  @media(max-width:768px){
+    /* Nav */
+    .nav-links{display:none}
+    nav{padding:10px 16px}
+    .nav-logo{font-size:22px}
+    .btn-nav{font-size:12px;padding:7px 12px}
+
+    /* Hero */
+    .hero{padding:50px 16px 40px}
+    .hero h1{font-size:clamp(42px,12vw,64px)}
+    .hero p{font-size:15px}
+    .hero-btns{gap:8px}
+    .btn{padding:13px 20px;font-size:14px}
+
+    /* Sections */
+    section{padding:36px 16px;max-width:100%}
+    .section-title{font-size:clamp(24px,7vw,34px)}
+    .section-sub{font-size:14px}
+
+    /* Stats */
+    .stats-grid{grid-template-columns:1fr 1fr;gap:12px}
+    .stat-card{padding:18px 12px}
+    .stat-card .stat-num{font-size:34px}
+
+    /* Quiz */
+    .quiz-card{padding:20px 16px}
+    .question-item{padding:16px}
+    .emoji-scale{gap:8px}
+    .emoji-btn{width:40px;height:40px;font-size:20px}
+
+    /* AI Gate form */
+    .ai-gate{padding:20px 16px}
+    .ai-form{padding:16px}
+    .ai-form > div[style*="grid"]{grid-template-columns:1fr!important}
+    .form-group input,.form-group select{font-size:16px;padding:13px 14px} /* font-size 16px cegah zoom di iOS */
+
+    /* Chatbox */
+    .chatbox{border-radius:16px}
+    .chat-header{padding:14px 16px}
+    .chat-messages{height:300px;padding:12px}
+    .msg{font-size:14px;padding:10px 14px}
+    .chat-input-area{padding:12px}
+    .chat-input{font-size:16px;padding:12px 14px} /* 16px cegah auto-zoom iOS */
+    .chat-send{padding:12px 16px;font-size:14px}
+
+    /* Counselor */
+    .counselor-grid{grid-template-columns:1fr}
+    .counselor-card{padding:20px}
+
+    /* Articles */
+    .article-grid{grid-template-columns:1fr 1fr}
+
+    /* Testi */
+    .testi-card{min-width:260px;padding:20px}
+
+    /* Dashboard */
+    .dash-grid{grid-template-columns:1fr 1fr}
+    .dash-header{flex-direction:column;gap:10px;align-items:flex-start}
+
+    /* Quick reply wrap */
+    #quickReplyWrap{gap:6px;padding:8px 12px}
+  }
+
+  @media(max-width:400px){
+    .hero h1{font-size:38px}
+    .stats-grid{grid-template-columns:1fr 1fr}
+    .article-grid{grid-template-columns:1fr}
+    .chat-messages{height:260px}
+  }
+</style>
+
+<h2 class="sr-only">Website Ruang Teduh - Platform Kesehatan Mental Siswa SMA</h2>
+
+<!-- MODAL LOGIN -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal">
+    <button class="modal-close" onclick="document.getElementById('loginModal').classList.remove('show')">✕</button>
+    <h3>🌸 Masuk ke Ruang Teduh</h3>
+    <div class="tab-btns">
+      <button class="tab-btn active" onclick="switchTab('siswa')">Siswa</button>
+      <button class="tab-btn" onclick="switchTab('admin')">Admin BK</button>
+    </div>
+    <div class="form-group">
+      <label>Email / NIS</label>
+      <input type="text" placeholder="Masukkan email atau NIS kamu...">
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" placeholder="Password...">
+    </div>
+    <button class="btn btn-pink" style="width:100%" onclick="doLogin()">Masuk 🚀</button>
+    <p style="text-align:center;font-size:13px;margin-top:12px;color:#888">Belum punya akun? <a href="#" style="color:var(--pink);font-weight:700">Daftar sekarang</a></p>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">🌸 Ruang Teduh</div>
+  <div class="nav-links">
+    <a onclick="scrollTo('about')">Program</a>
+    <a onclick="scrollTo('quiz')">Check-In</a>
+    <a onclick="scrollTo('curhat')">CurhatKuy</a>
+    <a onclick="scrollTo('counselor')">Konselor</a>
+    <a onclick="scrollTo('artikel')">Artikel</a>
+    <a onclick="showDashboard()">Dashboard</a>
+  </div>
+  <div class="nav-right">
+    <button class="btn-nav btn-dark" onclick="toggleDark()">🌙</button>
+    <button class="btn-nav btn-login" onclick="document.getElementById('loginModal').classList.add('show')">Masuk</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <svg class="hero-bg" viewBox="0 0 900 500" xmlns="http://www.w3.org/2000/svg">
+    <!-- floating doodle elements -->
+    <circle cx="80" cy="80" r="40" fill="#FFE0EE" opacity=".6">
+      <animateTransform attributeName="transform" type="translate" values="0,0;0,-15;0,0" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="820" cy="120" r="30" fill="#E0F7E3" opacity=".6">
+      <animateTransform attributeName="transform" type="translate" values="0,0;0,-10;0,0" dur="2.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="150" cy="400" r="20" fill="#F3EEFF" opacity=".7">
+      <animateTransform attributeName="transform" type="translate" values="0,0;5,-8;0,0" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <!-- stars/hearts doodle -->
+    <text x="50" y="200" font-size="24" opacity=".3" fill="#FF7BAC">♥</text>
+    <text x="840" y="300" font-size="28" opacity=".3" fill="#6BCB77">★</text>
+    <text x="100" y="450" font-size="20" opacity=".3" fill="#DCC6FF">✿</text>
+    <text x="780" y="430" font-size="22" opacity=".3" fill="#A7D8FF">☁</text>
+    <text x="700" y="60" font-size="18" opacity=".3" fill="#FF7BAC">♡</text>
+    <text x="200" y="90" font-size="16" opacity=".3" fill="#6BCB77">✦</text>
+    <!-- doodle cloud -->
+    <ellipse cx="450" cy="460" rx="200" ry="30" fill="#FF7BAC" opacity=".05"/>
+    <!-- Illustration: students talking -->
+    <g transform="translate(580,150)">
+      <!-- person 1 -->
+      <circle cx="0" cy="0" r="28" fill="#FF7BAC"/>
+      <circle cx="0" cy="-10" r="15" fill="#FFE0EE"/>
+      <rect x="-18" y="20" width="36" height="50" rx="10" fill="#DCC6FF"/>
+      <text x="-6" y="-4" font-size="16">😊</text>
+      <!-- person 2 -->
+      <circle cx="70" cy="5" r="26" fill="#6BCB77"/>
+      <circle cx="70" cy="-5" r="14" fill="#E0F7E3"/>
+      <rect x="52" y="22" width="34" height="46" rx="10" fill="#A7D8FF"/>
+      <text x="63" y="0" font-size="15">😄</text>
+      <!-- speech bubble -->
+      <rect x="-15" y="-70" width="100" height="40" rx="12" fill="#fff" stroke="#FF7BAC" stroke-width="2"/>
+      <polygon points="10,-30 20,-30 15,-20" fill="#fff" stroke="#FF7BAC" stroke-width="2"/>
+      <text x="-5" y="-48" font-size="9" fill="#243B6B" font-weight="bold">Aku siap dengar</text>
+      <text x="3" y="-38" font-size="9" fill="#243B6B" font-weight="bold">ceritamu! 💖</text>
+      <animateTransform attributeName="transform" type="translate" values="580,150;580,140;580,150" dur="3s" repeatCount="indefinite"/>
+    </g>
+    <!-- rainbow doodle -->
+    <path d="M 60 320 Q 180 200 300 320" stroke="#FF7BAC" stroke-width="4" fill="none" opacity=".2" stroke-dasharray="8,6"/>
+    <path d="M 60 330 Q 180 200 300 330" stroke="#DCC6FF" stroke-width="3" fill="none" opacity=".2" stroke-dasharray="8,6"/>
+    <!-- flowers -->
+    <text x="300" y="460" font-size="22" opacity=".2">🌸</text>
+    <text x="600" y="460" font-size="18" opacity=".2">🌼</text>
+    <text x="400" y="440" font-size="14" opacity=".15">🌺</text>
+  </svg>
+  <div class="hero-content">
+    <div style="display:inline-block;background:var(--pink-l);border:2px dashed var(--pink);border-radius:50px;padding:8px 20px;font-size:13px;font-weight:800;color:var(--pink);margin-bottom:16px">
+      🌈 Platform Kesehatan Mental Siswa SMA
+    </div>
+    <h1>RUANG TEDUH</h1>
+    <p>Tempat Aman untuk Mendengar, Memahami, dan Menemani Setiap Langkahmu.</p>
+    <div class="hero-btns">
+      <button class="btn btn-pink" onclick="scrollTo('quiz')">💙 Mulai Cek Kondisi Mental</button>
+      <button class="btn btn-green" onclick="scrollTo('curhat')">💬 Curhat Sekarang</button>
+      <button class="btn btn-navy" onclick="scrollTo('counselor')">📞 Hubungi Konselor</button>
+    </div>
+    <div style="margin-top:28px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+      <div style="background:#fff;border:2px dashed var(--green);border-radius:50px;padding:8px 16px;font-size:13px;font-weight:800;color:var(--green)">✓ Aman & Rahasia</div>
+      <div style="background:#fff;border:2px dashed var(--pink);border-radius:50px;padding:8px 16px;font-size:13px;font-weight:800;color:var(--pink)">✓ Gratis untuk Siswa</div>
+      <div style="background:#fff;border:2px dashed var(--lav);border-radius:50px;padding:8px 16px;font-size:13px;font-weight:800;color:#8055cc">✓ AI Pendamping 24/7</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="fade-in">
+  <div class="about-card">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">
+      <span style="font-size:36px">🌻</span>
+      <h2 class="section-title">Mengapa Ruang Teduh Hadir?</h2>
+    </div>
+    <p class="section-sub">Program oleh <strong>Nesha Fidelya Fitra</strong> — inisiatif sekolah berbasis pemantauan kesehatan mental siswa.</p>
+    <p style="font-size:14px;line-height:1.9;color:#555;margin-bottom:16px">
+      Program Ruang Teduh dirancang untuk mendeteksi kondisi psikologis siswa secara dini menggunakan formulir sederhana 5 pertanyaan utama + 2–3 pertanyaan pendukung. Program ini difokuskan pada siswa kelas X yang sedang berada dalam masa transisi dari SMP ke SMA.
+    </p>
+    <p style="font-size:14px;font-weight:700;color:var(--navy);margin-bottom:12px">Kategori Kondisi Psikologis:</p>
+    <div>
+      <span class="badge badge-r">🟢 Ringan — Kondisi normal, tetap jaga kesehatan mental!</span>
+      <span class="badge badge-s">🟡 Sedang — Perlu perhatian lebih dan self-care aktif.</span>
+      <span class="badge badge-t">🔴 Tinggi — Direkomendasikan layanan BK segera.</span>
+    </div>
+    <div style="margin-top:20px;background:var(--pink-l);border-radius:16px;padding:16px;border-left:4px solid var(--pink)">
+      <p style="font-size:13px;font-weight:700;color:var(--navy)">⚡ Sistem Otomatis: Jika kategori <strong>Tinggi</strong> muncul 3–4 kali berturut-turut, siswa akan ditandai sebagai prioritas pendampingan dan notifikasi dikirim ke admin BK.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats" class="fade-in">
+  <h2 class="section-title" style="text-align:center">📊 Statistik Program</h2>
+  <p class="section-sub" style="text-align:center">Data real-time keterlibatan siswa dalam program Ruang Teduh</p>
+  <div class="stats-grid">
+    <div class="stat-card" style="border-color:var(--pink)">
+      <div class="stat-icon">👨‍🎓</div>
+      <div class="stat-num" style="color:var(--pink)" id="s1">0</div>
+      <div class="stat-label" style="color:var(--pink)">Siswa Terdaftar</div>
+    </div>
+    <div class="stat-card" style="border-color:var(--green)">
+      <div class="stat-icon">📋</div>
+      <div class="stat-num" style="color:var(--green)" id="s2">0</div>
+      <div class="stat-label" style="color:var(--green)">Kuesioner Masuk</div>
+    </div>
+    <div class="stat-card" style="border-color:var(--navy)">
+      <div class="stat-icon">💙</div>
+      <div class="stat-num" style="color:var(--navy)" id="s3">0</div>
+      <div class="stat-label" style="color:var(--navy)">Mendapat Pendampingan</div>
+    </div>
+    <div class="stat-card" style="border-color:var(--lav)">
+      <div class="stat-icon">⭐</div>
+      <div class="stat-num" style="color:#8055cc" id="s4">0</div>
+      <div class="stat-label" style="color:#8055cc">Tingkat Partisipasi %</div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" class="fade-in">
+  <h2 class="section-title">💙 Check-In Perasaan Hari Ini</h2>
+  <p class="section-sub">Luangkan 2 menit untuk cek kondisi mentalmu. Semua jawaban bersifat rahasia 🔒</p>
+  <div class="quiz-card">
+    <div id="quizForm">
+      <div class="question-item">
+        <p>1. Bagaimana perasaanmu hari ini?</p>
+        <div class="emoji-scale" data-q="1">
+          <button class="emoji-btn" data-val="5" onclick="selectEmoji(this)">😁</button>
+          <button class="emoji-btn" data-val="4" onclick="selectEmoji(this)">😊</button>
+          <button class="emoji-btn" data-val="3" onclick="selectEmoji(this)">😐</button>
+          <button class="emoji-btn" data-val="2" onclick="selectEmoji(this)">😔</button>
+          <button class="emoji-btn" data-val="1" onclick="selectEmoji(this)">😢</button>
+        </div>
+      </div>
+      <div class="question-item">
+        <p>2. Apakah kamu merasa bersemangat menjalani aktivitas?</p>
+        <div class="emoji-scale" data-q="2">
+          <button class="emoji-btn" data-val="5" onclick="selectEmoji(this)">😁</button>
+          <button class="emoji-btn" data-val="4" onclick="selectEmoji(this)">😊</button>
+          <button class="emoji-btn" data-val="3" onclick="selectEmoji(this)">😐</button>
+          <button class="emoji-btn" data-val="2" onclick="selectEmoji(this)">😔</button>
+          <button class="emoji-btn" data-val="1" onclick="selectEmoji(this)">😢</button>
+        </div>
+      </div>
+      <div class="question-item">
+        <p>3. Apakah kamu merasa cemas atau khawatir berlebihan?</p>
+        <div class="emoji-scale" data-q="3">
+          <button class="emoji-btn" data-val="1" onclick="selectEmoji(this)">😁</button>
+          <button class="emoji-btn" data-val="2" onclick="selectEmoji(this)">😊</button>
+          <button class="emoji-btn" data-val="3" onclick="selectEmoji(this)">😐</button>
+          <button class="emoji-btn" data-val="4" onclick="selectEmoji(this)">😔</button>
+          <button class="emoji-btn" data-val="5" onclick="selectEmoji(this)">😢</button>
+        </div>
+      </div>
+      <div class="question-item">
+        <p>4. Apakah kamu merasa diterima oleh lingkungan sekolah?</p>
+        <div class="emoji-scale" data-q="4">
+          <button class="emoji-btn" data-val="5" onclick="selectEmoji(this)">😁</button>
+          <button class="emoji-btn" data-val="4" onclick="selectEmoji(this)">😊</button>
+          <button class="emoji-btn" data-val="3" onclick="selectEmoji(this)">😐</button>
+          <button class="emoji-btn" data-val="2" onclick="selectEmoji(this)">😔</button>
+          <button class="emoji-btn" data-val="1" onclick="selectEmoji(this)">😢</button>
+        </div>
+      </div>
+      <div class="question-item">
+        <p>5. Apakah ada hal yang membuatmu sedih atau tertekan hari ini?</p>
+        <div class="emoji-scale" data-q="5">
+          <button class="emoji-btn" data-val="1" onclick="selectEmoji(this)">😁</button>
+          <button class="emoji-btn" data-val="2" onclick="selectEmoji(this)">😊</button>
+          <button class="emoji-btn" data-val="3" onclick="selectEmoji(this)">😐</button>
+          <button class="emoji-btn" data-val="4" onclick="selectEmoji(this)">😔</button>
+          <button class="emoji-btn" data-val="5" onclick="selectEmoji(this)">😢</button>
+        </div>
+      </div>
+      <div class="support-q">
+        <p style="font-weight:800;font-size:14px;color:var(--navy);margin-bottom:8px">📌 Pertanyaan Pendukung (opsional):</p>
+        <label><input type="checkbox" id="sq1"> Aku mengalami konflik dengan teman</label>
+        <label><input type="checkbox" id="sq2"> Aku mengalami kesulitan belajar</label>
+        <label><input type="checkbox" id="sq3"> Aku merasa kesepian</label>
+      </div>
+      <button class="btn btn-pink" style="width:100%;margin-top:20px;font-size:16px" onclick="submitQuiz()">🔍 Lihat Hasil Analisis AI</button>
+    </div>
+    <div class="result-box" id="quizResult">
+      <div id="resultContent"></div>
+      <button class="btn btn-outline" style="margin-top:16px" onclick="resetQuiz()">🔄 Isi Ulang</button>
+    </div>
+  </div>
+</section>
+
+<!-- CURHAT AI -->
+<section id="curhat" class="fade-in">
+  <h2 class="section-title">🤖 CurhatKuy AI</h2>
+  <p class="section-sub">Asisten virtual yang siap mendengarkan ceritamu kapan saja, tanpa menghakimi 💖</p>
+
+  <!-- API KEY SETUP -->
+  <div id="apiKeyBanner" style="background:var(--sky-l);border:2px dashed var(--sky);border-radius:16px;padding:16px 20px;margin-bottom:20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+    <span style="font-size:22px">🔑</span>
+    <div style="flex:1;min-width:200px">
+      <p style="font-weight:800;font-size:14px;color:var(--navy);margin-bottom:6px">Masukkan API Key Google Gemini (Gratis)</p>
+      <input type="password" id="apiKeyInput" placeholder="AIza..." 
+        style="width:100%;padding:10px 14px;border-radius:10px;border:2px solid var(--sky);font-family:'Nunito',sans-serif;font-size:14px;outline:none;box-sizing:border-box">
+    </div>
+    <button onclick="saveApiKey()" class="btn btn-navy" style="padding:10px 20px;font-size:14px;white-space:nowrap">Simpan 🔒</button>
+  </div>
+  <div id="apiKeyOk" style="display:none;background:var(--green-l);border:2px solid var(--green);border-radius:12px;padding:12px 18px;margin-bottom:20px;font-weight:700;font-size:14px;color:#2d8a3a">
+    ✅ API Key Gemini tersimpan! CurhatKuy AI siap digunakan. 🎉
+    <button onclick="resetApiKey()" style="background:none;border:none;color:#2d8a3a;font-weight:700;cursor:pointer;font-size:13px;margin-left:12px;text-decoration:underline">Ganti Key</button>
+  </div>
+
+  <div class="ai-gate" id="aiGate">
+    <div style="font-size:60px;margin-bottom:12px">🌸</div>
+    <h3 style="font-family:'Caveat',cursive;font-size:28px;color:var(--navy);margin-bottom:8px">Sebelum curhat, kenalan dulu yuk!</h3>
+    <p style="font-size:14px;color:#666;margin-bottom:20px">Data kamu aman dan hanya digunakan untuk keperluan program.</p>
+    <div class="ai-form">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="form-group">
+          <label>Nama Lengkap</label>
+          <input type="text" id="aiName" placeholder="Nama kamu...">
+        </div>
+        <div class="form-group">
+          <label>Kelas</label>
+          <select id="aiKelas">
+            <option value="">Pilih Kelas</option>
+            <option>X-1</option><option>X-2</option><option>X-3</option>
+            <option>XI-1</option><option>XI-2</option><option>XI-3</option>
+            <option>XII-1</option><option>XII-2</option><option>XII-3</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Umur</label>
+          <input type="number" id="aiUmur" placeholder="Umur..." min="14" max="19">
+        </div>
+        <div class="form-group">
+          <label>No. WhatsApp</label>
+          <input type="tel" id="aiWa" placeholder="08xxxxxxxxxx">
+        </div>
+      </div>
+      <div class="privacy-check">
+        <input type="checkbox" id="aiPrivacy">
+        <label for="aiPrivacy">Saya menyetujui kebijakan privasi Ruang Teduh. Data saya hanya digunakan untuk keperluan program kesehatan mental sekolah dan tidak akan disebarluaskan.</label>
+      </div>
+      <button class="btn btn-pink" style="width:100%;margin-top:16px" onclick="validateAI()">🚀 Mulai CurhatKuy!</button>
+    </div>
+  </div>
+
+  <div class="chatbox" id="chatbox">
+    <div class="chat-header">
+      <div class="chat-avatar">🤖</div>
+      <div>
+        <h3>CurhatKuy AI</h3>
+        <p>Online • Siap mendengarkan kamu 💚</p>
+      </div>
+      <div style="margin-left:auto;background:rgba(255,255,255,.2);border-radius:20px;padding:6px 14px;font-size:12px;color:#fff;font-weight:700">Aman & Rahasia 🔒</div>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="msg msg-ai" id="welcomeMsg"></div>
+    </div>
+    <div class="msg-typing" id="typingIndicator">
+      <span class="typing-dot"></span>
+      <span class="typing-dot"></span>
+      <span class="typing-dot"></span>
+    </div>
+    <div class="risk-alert" id="riskAlert">
+      ⚠️ Sepertinya kamu sedang merasa tidak baik-baik saja.
+      <br><button class="btn btn-pink" style="margin-top:8px;padding:8px 20px;font-size:13px" onclick="scrollTo('counselor')">💙 Hubungi Konselor Sekarang</button>
+    </div>
+    <div class="chat-input-area">
+      <input class="chat-input" id="chatInput" placeholder="Ceritakan apa yang kamu rasakan..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat();}">
+      <button class="chat-send" onclick="sendChat()">Kirim →</button>
+    </div>
+  </div>
+</section>
+
+<!-- COUNSELORS -->
+<section id="counselor" class="fade-in">
+  <h2 class="section-title" style="text-align:center">🌟 Butuh Teman Bicara?</h2>
+  <p class="section-sub" style="text-align:center">Konselor kami siap membantu dengan penuh empati dan kerahasiaan</p>
+  <div class="counselor-grid">
+    <div class="counselor-card">
+      <div class="counselor-avatar" style="background:var(--sky-l);border-color:var(--sky)">👨‍🏫</div>
+      <h3 style="font-family:'Caveat',cursive;font-size:22px;color:var(--navy)">Pak Jumardan, S.Pd</h3>
+      <p style="font-size:13px;color:#888;margin:6px 0 16px">Guru Bimbingan Konseling</p>
+      <div style="background:var(--green-l);border-radius:10px;padding:10px;margin-bottom:14px">
+        <p style="font-size:12px;color:#2d8a3a;font-weight:700">🕐 Senin – Jumat, 07.30 – 15.00</p>
+        <p style="font-size:12px;color:#2d8a3a">📍 Ruang BK Lantai 1</p>
+      </div>
+      <a href="https://wa.me/628123456789?text=Halo%20Pak%20Jumardan,%20saya%20ingin%20konsultasi." target="_blank">
+        <button class="btn btn-green" style="width:100%">💬 Chat WhatsApp</button>
+      </a>
+    </div>
+    <div class="counselor-card">
+      <div class="counselor-avatar" style="background:var(--pink-l);border-color:var(--pink)">👨‍💼</div>
+      <h3 style="font-family:'Caveat',cursive;font-size:22px;color:var(--navy)">Pak Heri Gunawan, S.Pd</h3>
+      <p style="font-size:13px;color:#888;margin:6px 0 16px">Guru Bimbingan Konseling</p>
+      <div style="background:var(--pink-l);border-radius:10px;padding:10px;margin-bottom:14px">
+        <p style="font-size:12px;color:#c0144f;font-weight:700">🕐 Senin – Jumat, 07.30 – 15.00</p>
+        <p style="font-size:12px;color:#c0144f">📍 Ruang BK Lantai 1</p>
+      </div>
+      <a href="https://wa.me/628987654321?text=Halo%20Pak%20Heri,%20saya%20ingin%20konsultasi." target="_blank">
+        <button class="btn btn-pink" style="width:100%">💬 Chat WhatsApp</button>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ARTICLES -->
+<section id="artikel" class="fade-in">
+  <h2 class="section-title">📚 Artikel Edukasi</h2>
+  <p class="section-sub">Baca dan pelajari tips kesehatan mental untuk kehidupan SMA yang lebih baik</p>
+  <div class="article-grid" id="articleGrid"></div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testi" class="fade-in">
+  <h2 class="section-title" style="text-align:center">💬 Kata Mereka</h2>
+  <p class="section-sub" style="text-align:center">Pengalaman nyata siswa yang telah menggunakan Ruang Teduh</p>
+  <div class="testi-carousel">
+    <div class="testi-track" id="testiTrack"></div>
+  </div>
+  <div class="testi-nav" id="testiNav"></div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="fade-in">
+  <h2 class="section-title">❓ Pertanyaan Umum</h2>
+  <p class="section-sub">Temukan jawaban atas pertanyaan yang sering ditanyakan</p>
+  <div id="faqList"></div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="fade-in">
+  <h2 class="section-title">🖥️ Dashboard Admin BK</h2>
+  <p class="section-sub">Monitoring data kesehatan mental siswa secara real-time</p>
+  <button class="btn btn-navy" onclick="showDashboard()" style="margin-bottom:16px">🔓 Buka Dashboard Admin</button>
+  <div class="dashboard" id="dashboardPanel">
+    <div class="dash-header">
+      <h3>📊 Dashboard Admin BK — Ruang Teduh</h3>
+      <div style="display:flex;gap:8px">
+        <button class="btn" style="background:var(--green);color:#fff;padding:8px 16px;font-size:13px" onclick="exportData('pdf')">📄 Export PDF</button>
+        <button class="btn" style="background:var(--sky);color:var(--navy);padding:8px 16px;font-size:13px" onclick="exportData('excel')">📊 Export Excel</button>
+      </div>
+    </div>
+    <div class="dash-grid">
+      <div class="dash-card" style="border-color:var(--pink)"><div class="dc-label">Total Siswa</div><div class="dc-val" style="color:var(--pink)">247</div></div>
+      <div class="dash-card" style="border-color:var(--green)"><div class="dc-label">Kuesioner Hari Ini</div><div class="dc-val" style="color:var(--green)">89</div></div>
+      <div class="dash-card" style="border-color:#c0144f"><div class="dc-label">Prioritas Tinggi</div><div class="dc-val" style="color:#c0144f">12</div></div>
+      <div class="dash-card" style="border-color:var(--navy)"><div class="dc-label">Sesi Konseling</div><div class="dc-val" style="color:var(--navy)">34</div></div>
+    </div>
+    <div class="dash-chart">
+      <p style="font-weight:800;font-size:14px;color:var(--navy);margin-bottom:8px">📈 Tren Kuesioner 7 Hari Terakhir</p>
+      <div class="chart-bar-wrap" id="chartBars"></div>
+      <div class="chart-labels" id="chartLabels"></div>
+    </div>
+    <div style="padding:0 20px 12px">
+      <div style="background:#FFE0EE;border:2px solid var(--pink);border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:10px">
+        <span style="font-size:22px">🔔</span>
+        <div>
+          <p style="font-weight:800;font-size:14px;color:#c0144f">12 Siswa Prioritas Pendampingan</p>
+          <p style="font-size:12px;color:#c0144f">Notifikasi otomatis dikirim ke konselor BK</p>
+        </div>
+      </div>
+    </div>
+    <div class="dash-table">
+      <p style="font-weight:800;font-size:14px;color:var(--navy);margin-bottom:8px">👥 Daftar Siswa Perlu Perhatian</p>
+      <table>
+        <thead><tr><th>Nama</th><th>Kelas</th><th>Kategori</th><th>Frekuensi</th><th>Aksi</th></tr></thead>
+        <tbody id="dashTable"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">🌸 Ruang Teduh</div>
+  <p>Tempat aman untuk mendengar, memahami, dan menemani setiap langkahmu.<br>Program Kesehatan Mental Siswa SMA • Oleh Nesha Fidelya Fitra</p>
+  <div style="margin-top:16px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+    <span style="font-size:12px;color:rgba(255,255,255,.5)">© 2025 Ruang Teduh</span>
+    <a href="#" style="font-size:12px;color:var(--sky)">Kebijakan Privasi</a>
+    <a href="#" style="font-size:12px;color:var(--sky)">Syarat & Ketentuan</a>
+    <a href="#" style="font-size:12px;color:var(--sky)">Hubungi Kami</a>
+  </div>
+  <div class="credit">💻 Coding by Rahmat Dwi Kurniawan</div>
+</footer>
+
+<script>
+const articles=[
+  {tag:"Kesehatan Mental",tagColor:"var(--pink)",tagBg:"var(--pink-l)",icon:"🧠",title:"5 Tanda Kamu Perlu Bantuan Profesional",desc:"Kenali tanda awal gangguan kesehatan mental sebelum terlambat."},
+  {tag:"Self Love",tagColor:"#8055cc",tagBg:"var(--lav-l)",icon:"💜",title:"Cara Mencintai Diri Sendiri di Tengah Tekanan SMA",desc:"Tips praktis self-love yang bisa kamu lakukan setiap hari."},
+  {tag:"Anti Bullying",tagColor:"#c0144f",tagBg:"var(--pink-l)",icon:"🛡️",title:"Berani Lawan Bullying: Panduan untuk Remaja",desc:"Langkah konkret menghadapi dan melaporkan perundungan."},
+  {tag:"Adaptasi SMA",tagColor:"#2d8a3a",tagBg:"var(--green-l)",icon:"🌱",title:"Tips Adaptasi Cepat di Lingkungan SMA Baru",desc:"Kelas X, ini dia cara cepat akrab dengan teman dan guru baru."},
+  {tag:"Manajemen Stres",tagColor:"#0a5aad",tagBg:"var(--sky-l)",icon:"🧘",title:"Teknik Pernapasan untuk Atasi Stres Ujian",desc:"Metode sederhana yang terbukti efektif redakan kecemasan."},
+  {tag:"Produktivitas",tagColor:"#856404",tagBg:"#FFF3CD",icon:"📖",title:"Cara Belajar Efektif dengan Teknik Pomodoro",desc:"Raih nilai terbaik tanpa kelelahan dengan manajemen waktu cerdas."},
+];
+
+const testimonials=[
+  {text:"Ruang Teduh benar-benar membantu aku saat masa adaptasi di SMA. CurhatKuy AI sangat pengertian dan aku ngerasa didengar!",author:"Siswa A, Kelas X",emoji:"🌸"},
+  {text:"Awalnya aku takut ketahuan teman-teman, tapi ternyata semua aman dan rahasia. Sekarang aku lebih berani cerita ke konselor.",author:"Siswa B, Kelas XI",emoji:"💜"},
+  {text:"Program kuesioner hariannya bagus banget. Aku jadi lebih sadar sama kondisi mental sendiri dan lebih peduli sama teman-teman.",author:"Siswa C, Kelas X",emoji:"🌈"},
+  {text:"Pak Jumardan sangat membantu dan tidak menghakimi. Konseling di sini membuatku lebih percaya diri menghadapi masalah.",author:"Siswa D, Kelas XII",emoji:"⭐"},
+];
+
+const faqs=[
+  {q:"Apakah data saya aman?",a:"Ya, seluruh data kamu dienkripsi dan disimpan dengan keamanan tinggi. Hanya konselor BK yang berwenang yang dapat mengakses data dalam kondisi darurat. Kami tidak pernah membagikan data ke pihak ketiga."},
+  {q:"Apakah curhat saya diketahui teman?",a:"Sama sekali tidak! Semua sesi curhat bersifat anonim dan rahasia penuh. Teman-temanmu tidak akan mengetahui apa yang kamu ceritakan kepada CurhatKuy AI atau konselor."},
+  {q:"Bagaimana cara menghubungi BK?",a:"Kamu bisa klik tombol 'Chat WhatsApp' di kartu konselor, atau langsung datang ke Ruang BK Lantai 1. Konselor tersedia Senin–Jumat, pukul 07.30–15.00 WIB."},
+  {q:"Apa fungsi CurhatKuy AI?",a:"CurhatKuy AI adalah asisten virtual empatis yang siap mendengarkan ceritamu 24/7. AI ini akan memberikan dukungan emosional dan saran positif, namun bukan pengganti psikolog profesional."},
+  {q:"Berapa kali harus mengisi kuesioner?",a:"Idealnya setiap hari atau setidaknya 3 kali seminggu. Semakin konsisten kamu mengisi, semakin akurat pemantauan kondisi mentalmu dan semakin banyak badge yang kamu dapatkan!"},
+];
+
+const dashData=[
+  {nama:"Siswa Kelas X-2",kelas:"X-2",kategori:"Tinggi",freq:"4x",priority:"high"},
+  {nama:"Siswa Kelas X-1",kelas:"X-1",kategori:"Sedang",freq:"2x",priority:"mid"},
+  {nama:"Siswa Kelas XI-3",kelas:"XI-3",kategori:"Tinggi",freq:"3x",priority:"high"},
+  {nama:"Siswa Kelas X-3",kelas:"X-3",kategori:"Ringan",freq:"1x",priority:"low"},
+  {nama:"Siswa Kelas X-2",kelas:"X-2",kategori:"Tinggi",freq:"5x",priority:"high"},
+];
+
+const chartData=[45,62,38,78,55,89,72];
+const chartDays=["Sen","Sel","Rab","Kam","Jum","Sab","Min"];
+
+function scrollTo(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'})}
+
+function toggleDark(){document.body.classList.toggle('dark-mode')}
+
+function switchTab(t){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  event.target.classList.add('active');
+}
+
+function doLogin(){
+  document.getElementById('loginModal').classList.remove('show');
+  alert('✅ Login berhasil! Selamat datang di Ruang Teduh.');
+}
+
+const quizAnswers={};
+function selectEmoji(btn){
+  const scale=btn.closest('.emoji-scale');
+  scale.querySelectorAll('.emoji-btn').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  quizAnswers[scale.dataset.q]=parseInt(btn.dataset.val);
+}
+
+function submitQuiz(){
+  const answered=Object.keys(quizAnswers).length;
+  if(answered<5){alert('😊 Tolong isi semua 5 pertanyaan ya!');return;}
+  const total=Object.values(quizAnswers).reduce((a,b)=>a+b,0);
+  const sq=[document.getElementById('sq1').checked,document.getElementById('sq2').checked,document.getElementById('sq3').checked];
+  const bonus=sq.filter(Boolean).length;
+  const score=total+(bonus*2);
+  let cat,color,bg,msg,emoji;
+  if(score<=12){cat='Ringan';color='#2d8a3a';bg=var_green_l;msg='Kondisimu cukup baik hari ini! Tetap jaga kesehatan mental dan terus bersemangat. Kamu hebat! 🌟';emoji='😊'}
+  else if(score<=19){cat='Sedang';color='#856404';bg='#FFF3CD';msg='Kamu mungkin sedang menghadapi beberapa tantangan. Tidak apa-apa, ini wajar. Cobalah istirahat, cerita ke teman, atau gunakan CurhatKuy AI ya! 💛';emoji='😐'}
+  else{cat='Tinggi';color='#c0144f';bg='var(--pink-l)';msg='Terlihat kamu sedang merasakan tekanan yang cukup berat. Kamu tidak sendiri! Sangat disarankan untuk berbicara dengan konselor BK secepatnya. Keberanian mencari bantuan adalah kekuatan! 💙';emoji='💙'}
+  const res=document.getElementById('quizResult');
+  const cont=document.getElementById('resultContent');
+  cont.innerHTML=`
+    <div style="font-size:60px">${emoji}</div>
+    <h3 style="color:${color}">Kondisi: ${cat}</h3>
+    <p style="font-size:14px;color:#555;margin-top:8px">${msg}</p>
+    ${cat==='Tinggi'?`<button class="btn btn-pink" style="margin-top:12px" onclick="scrollTo('counselor')">💙 Hubungi Konselor Sekarang</button>`:''}
+  `;
+  res.style.background=bg;
+  res.style.border=`2px solid ${color}`;
+  res.style.display='block';
+  document.getElementById('quizForm').style.display='none';
+}
+
+const var_green_l='#E0F7E3';
+function resetQuiz(){
+  document.getElementById('quizForm').style.display='block';
+  document.getElementById('quizResult').style.display='none';
+  document.querySelectorAll('.emoji-btn').forEach(b=>b.classList.remove('selected'));
+  document.getElementById('sq1').checked=false;
+  document.getElementById('sq2').checked=false;
+  document.getElementById('sq3').checked=false;
+  for(let k in quizAnswers)delete quizAnswers[k];
+}
+
+// ===== API KEY MANAGEMENT (Google Gemini - GRATIS) =====
+window.GEMINI_API_KEY = '';
+
+function saveApiKey() {
+  const key = document.getElementById('apiKeyInput').value.trim();
+  if (!key || key.length < 10) {
+    alert('❌ API Key tidak valid. Pastikan kamu copy API Key dari aistudio.google.com');
+    return;
+  }
+  window.GEMINI_API_KEY = key;
+  document.getElementById('apiKeyBanner').style.display = 'none';
+  document.getElementById('apiKeyOk').style.display = 'block';
+}
+
+function resetApiKey() {
+  window.GEMINI_API_KEY = '';
+  document.getElementById('apiKeyInput').value = '';
+  document.getElementById('apiKeyBanner').style.display = 'flex';
+  document.getElementById('apiKeyOk').style.display = 'none';
+}
+
+// ===== SISTEM AI BARU (CurhatKuy AI v2) =====
+const RISK_WORDS_V2 = [
+  "bunuh diri","mati aja","ingin mati","mau mati","tidak mau hidup",
+  "menyakiti diri","nyakitin diri","hopeless","tidak ada harapan",
+  "ga ada harapan","nggak mau hidup"
+];
+
+const QUICK_REPLIES_V2 = [
+  { icon:"😩", label:"Stres pelajaran", text:"Aku lagi stres banget sama pelajaran" },
+  { icon:"😔", label:"Merasa kesepian", text:"Aku ngerasa kesepian di sekolah" },
+  { icon:"😟", label:"Masalah teman",   text:"Aku punya masalah sama teman" },
+  { icon:"💬", label:"Mau cerita",       text:"Aku mau cerita sesuatu..." },
+];
+
+function makeSystemPrompt(name, kelas, umur) {
+  return `Kamu adalah CurhatKuy AI, asisten pendamping kesehatan mental yang hangat dan empatik untuk siswa SMA Indonesia.
+
+Profil pengguna: Nama: ${name}, Kelas: ${kelas}, Umur: ${umur} tahun.
+
+Cara berbicara:
+- Bahasa Indonesia santai dan ramah remaja, pakai "kamu"/"aku"
+- Sesekali gunakan emoji yang relevan
+- Dengarkan dulu, validasi perasaan, baru beri saran
+- Respons 2-4 paragraf, natural seperti teman yang peduli
+- Panggil nama pengguna sesekali
+
+Batasan: JANGAN diagnosis medis, JANGAN menggantikan psikolog. Jika ada tanda krisis (pikiran bunuh diri/menyakiti diri), sampaikan empati lalu sarankan ke konselor BK (Pak Jumardan / Pak Heri).`;
+}
+
+let aiUser = null;
+let chatHistory = [];
+let chatMsgCount = 0;
+let aiLoading = false;
+
+function validateAI() {
+  if (!window.GEMINI_API_KEY) {
+    alert('🔑 Masukkan API Key Google Gemini dulu ya sebelum mulai chat!');
+    document.getElementById('apiKeyInput').focus();
+    return;
+  }
+  const name  = document.getElementById('aiName').value.trim();
+  const kelas = document.getElementById('aiKelas').value;
+  const umur  = document.getElementById('aiUmur').value;
+  const wa    = document.getElementById('aiWa').value.trim();
+  const priv  = document.getElementById('aiPrivacy').checked;
+
+  // Validasi lengkap
+  let err = [];
+  if (!name)                        err.push('Nama wajib diisi');
+  if (!kelas)                       err.push('Pilih kelas');
+  if (!umur || umur < 14 || umur > 19) err.push('Umur harus antara 14–19 tahun');
+  if (!wa || wa.length < 10)        err.push('Nomor WhatsApp tidak valid (min 10 digit)');
+  if (!priv)                        err.push('Centang persetujuan privasi dulu ya');
+
+  if (err.length) { alert('😊 ' + err.join('\n')); return; }
+
+  aiUser = { name, kelas, umur, wa };
+  chatHistory = [];
+  chatMsgCount = 0;
+
+  document.getElementById('aiGate').style.display = 'none';
+  const chatbox = document.getElementById('chatbox');
+  chatbox.style.display = 'block';
+
+  // Update header dengan nama user
+  const statusEl = chatbox.querySelector('.chat-header p');
+  if (statusEl) statusEl.textContent = `Hei ${name}! Online • Siap mendengarkan 💚`;
+
+  // Pesan sambutan (hanya ditampilkan, tidak dimasukkan ke history Gemini)
+  const welcome = `Hei ${name}! 😊 Senang bisa kenal kamu!\n\nAku CurhatKuy AI, teman virtualmu yang siap mendengarkan apa pun yang ingin kamu ceritakan — tanpa menghakimi ya!\n\nAda yang ingin kamu ceritakan hari ini? 💚`;
+  document.getElementById('welcomeMsg').textContent = welcome;
+  // Tidak push welcome ke chatHistory — Gemini harus dimulai dari pesan user
+  chatMsgCount = 1;
+
+  // Tampilkan quick reply buttons
+  renderQuickReplies();
+
+  document.getElementById('chatInput').focus();
+}
+
+function renderQuickReplies() {
+  // Hapus quick reply lama jika ada
+  const existing = document.getElementById('quickReplyWrap');
+  if (existing) existing.remove();
+
+  const wrap = document.createElement('div');
+  wrap.id = 'quickReplyWrap';
+  wrap.style.cssText = 'padding:8px 16px;display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--green-l)';
+
+  QUICK_REPLIES_V2.forEach(qr => {
+    const btn = document.createElement('button');
+    btn.textContent = qr.icon + ' ' + qr.label;
+    btn.style.cssText = 'background:var(--lav-l);border:1.5px solid var(--lav);color:var(--navy);border-radius:20px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:"Nunito",sans-serif;transition:background .2s';
+    btn.onmouseenter = () => { btn.style.background = 'var(--lav)'; };
+    btn.onmouseleave = () => { btn.style.background = 'var(--lav-l)'; };
+    btn.onclick = () => sendChat(qr.text);
+    wrap.appendChild(btn);
+  });
+
+  // Sisipkan sebelum area input
+  const inputArea = document.querySelector('.chat-input-area');
+  inputArea.parentNode.insertBefore(wrap, inputArea);
+}
+
+async function sendChat(quickText) {
+  if (aiLoading) return;
+  const inp = document.getElementById('chatInput');
+  const msg = (quickText || inp.value).trim();
+  if (!msg) return;
+  inp.value = '';
+
+  // Sembunyikan quick replies setelah 2 pesan
+  chatMsgCount++;
+  if (chatMsgCount > 2) {
+    const qrWrap = document.getElementById('quickReplyWrap');
+    if (qrWrap) qrWrap.style.display = 'none';
+  }
+
+  // Deteksi risiko dengan kata kunci v2 (lebih komprehensif)
+  const hasRisk = RISK_WORDS_V2.some(w => msg.toLowerCase().includes(w));
+  if (hasRisk) {
+    document.getElementById('riskAlert').style.display = 'block';
+  }
+
+  appendMsg(msg, 'user');
+  chatHistory.push({ role: 'user', content: msg });
+
+  // Batasi history 12 pesan terakhir untuk efisiensi
+  const historyToSend = chatHistory.slice(-12);
+
+  aiLoading = true;
+  document.getElementById('typingIndicator').style.display = 'flex';
+  document.querySelector('.chat-send').textContent = '...';
+  document.querySelector('.chat-send').disabled = true;
+
+  try {
+    // Format history untuk Gemini (role: user/model)
+    // Gemini butuh pesan selang-seling user/model, pastikan dimulai user
+    const geminiHistory = [];
+    let filtered = historyToSend.filter(m => m.role === 'user' || m.role === 'assistant');
+    // Hapus pesan assistant di awal jika ada
+    while (filtered.length && filtered[0].role === 'assistant') filtered.shift();
+    filtered.forEach(m => {
+      geminiHistory.push({
+        role: m.role === 'assistant' ? 'model' : 'user',
+        parts: [{ text: m.content }]
+      });
+    });
+
+    const systemPrompt = makeSystemPrompt(aiUser.name, aiUser.kelas, aiUser.umur);
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${window.GEMINI_API_KEY}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          system_instruction: { parts: [{ text: systemPrompt }] },
+          contents: geminiHistory,
+          generationConfig: { maxOutputTokens: 1000, temperature: 0.8 }
+        })
+      }
+    );
+
+    const data = await res.json();
+    if (!res.ok) {
+      const errMsg = data.error?.message || `HTTP ${res.status}`;
+      console.error('Gemini error:', errMsg, data);
+      // Tampilkan pesan error spesifik
+      if (res.status === 400) throw new Error('Format pesan salah: ' + errMsg);
+      if (res.status === 403) throw new Error('API Key tidak valid atau belum diaktifkan');
+      if (res.status === 429) throw new Error('Kuota habis, coba lagi nanti');
+      throw new Error(errMsg);
+    }
+
+    const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || 'Maaf, coba lagi ya 😊';
+    chatHistory.push({ role: 'assistant', content: reply });
+    document.getElementById('typingIndicator').style.display = 'none';
+    appendMsg(reply, 'ai');
+  } catch(e) {
+    console.error('sendChat error:', e);
+    document.getElementById('typingIndicator').style.display = 'none';
+    const errText = e.message || 'Koneksi bermasalah';
+    appendMsg('⚠️ ' + errText + ' — coba refresh halaman atau periksa API Key kamu ya 😔', 'ai');
+  } finally {
+    aiLoading = false;
+    document.querySelector('.chat-send').textContent = 'Kirim →';
+    document.querySelector('.chat-send').disabled = false;
+  }
+}
+// ===== END SISTEM AI BARU =====
+
+function appendMsg(text,type){
+  const msgs=document.getElementById('chatMessages');
+  const div=document.createElement('div');
+  div.className=`msg msg-${type}`;
+  div.textContent=text;
+  msgs.appendChild(div);
+  msgs.scrollTop=msgs.scrollHeight;
+}
+
+function showDashboard(){
+  const d=document.getElementById('dashboardPanel');
+  d.style.display=d.style.display==='block'?'none':'block';
+  if(d.style.display==='block'){
+    buildChart();
+    buildDashTable();
+    d.scrollIntoView({behavior:'smooth'});
+  }
+}
+
+function buildChart(){
+  const bars=document.getElementById('chartBars');
+  const labels=document.getElementById('chartLabels');
+  const max=Math.max(...chartData);
+  bars.innerHTML='';labels.innerHTML='';
+  chartData.forEach((v,i)=>{
+    const b=document.createElement('div');
+    b.className='chart-bar';
+    b.style.height=Math.round((v/max)*88)+'px';
+    b.title=chartDays[i]+': '+v+' kuesioner';
+    bars.appendChild(b);
+    const l=document.createElement('span');
+    l.textContent=chartDays[i];
+    labels.appendChild(l);
+  });
+}
+
+function buildDashTable(){
+  const tb=document.getElementById('dashTable');
+  tb.innerHTML=dashData.map(r=>`<tr>
+    <td style="font-weight:700">${r.nama}</td>
+    <td>${r.kelas}</td>
+    <td><span class="priority-${r.priority}">${r.kategori}</span></td>
+    <td>${r.freq}</td>
+    <td><button class="btn btn-outline" style="padding:4px 12px;font-size:12px" onclick="alert('Membuka profil siswa...')">Detail</button></td>
+  </tr>`).join('');
+}
+
+function exportData(type){
+  alert(`✅ Export ${type.toUpperCase()} sedang diproses... File akan diunduh dalam beberapa saat.`);
+}
+
+function buildArticles(){
+  const g=document.getElementById('articleGrid');
+  g.innerHTML=articles.map(a=>`
+    <div class="article-card" onclick="alert('Membuka artikel: ${a.title}')">
+      <span class="article-tag" style="background:${a.tagBg};color:${a.tagColor}">${a.tag}</span>
+      <div style="font-size:28px;margin-bottom:8px">${a.icon}</div>
+      <h4>${a.title}</h4>
+      <p>${a.desc}</p>
+      <p style="color:var(--pink);font-weight:700;font-size:12px;margin-top:8px">Baca selengkapnya →</p>
+    </div>
+  `).join('');
+}
+
+function buildTesti(){
+  const track=document.getElementById('testiTrack');
+  const nav=document.getElementById('testiNav');
+  track.innerHTML=testimonials.map(t=>`
+    <div class="testi-card">
+      <div class="quote">"</div>
+      <p>${t.text}</p>
+      <div class="author">${t.emoji} ${t.author}</div>
+    </div>
+  `).join('');
+  nav.innerHTML=testimonials.map((_,i)=>`<button class="testi-dot${i===0?' active':''}" onclick="goTesti(${i})"></button>`).join('');
+}
+
+function goTesti(i){
+  const track=document.getElementById('testiTrack');
+  track.style.transform=`translateX(-${i*296}px)`;
+  document.querySelectorAll('.testi-dot').forEach((d,j)=>{d.classList.toggle('active',j===i)});
+}
+
+function buildFAQ(){
+  const list=document.getElementById('faqList');
+  list.innerHTML=faqs.map((f,i)=>`
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFAQ(${i})">
+        <span>${f.q}</span>
+        <span class="faq-icon" id="faqIcon${i}">+</span>
+      </div>
+      <div class="faq-a" id="faqA${i}">${f.a}</div>
+    </div>
+  `).join('');
+}
+
+function toggleFAQ(i){
+  const a=document.getElementById('faqA'+i);
+  const icon=document.getElementById('faqIcon'+i);
+  a.classList.toggle('open');
+  icon.classList.toggle('open');
+  icon.textContent=icon.classList.contains('open')?'✕':'+';
+}
+
+function animateCount(id,target,suffix=''){
+  let c=0;const step=Math.ceil(target/50);
+  const t=setInterval(()=>{
+    c=Math.min(c+step,target);
+    document.getElementById(id).textContent=c+(suffix);
+    if(c>=target)clearInterval(t);
+  },30);
+}
+
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('visible');}
+  });
+},{threshold:0.1});
+document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
+
+const statsObserver=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      animateCount('s1',247);
+      animateCount('s2',1842);
+      animateCount('s3',89);
+      animateCount('s4',87,'%');
+      statsObserver.disconnect();
+    }
+  });
+},{threshold:0.3});
+const statsEl=document.getElementById('stats');
+if(statsEl)statsObserver.observe(statsEl);
+
+buildArticles();
+buildTesti();
+buildFAQ();
+
+let testiTimer=setInterval(()=>{
+  const dots=document.querySelectorAll('.testi-dot');
+  let active=0;
+  dots.forEach((d,i)=>{if(d.classList.contains('active'))active=i;});
+  goTesti((active+1)%testimonials.length);
+},4000);
+</script>
+
+</body>
+</html>
